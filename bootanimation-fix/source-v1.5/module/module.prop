@@ -1,0 +1,6 @@
+id=bootanim_fix
+name=Bootanimation Fix
+version=1.5
+versionCode=6
+author=I114rk; Claude
+description=KernelSU overlay that replaces the Xiaomi boot animation and records status
