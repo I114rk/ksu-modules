@@ -1,17 +1,29 @@
 # KernelSU modules
 
-Each module has its own directory containing `sources/` and the installable module ZIP.
+Each module has its own directory. Every release keeps its own immutable source directory and installable archive.
 
 ## Modules
 
 - [`bootanimation-fix/`](bootanimation-fix/) — replaces the Xiaomi boot animation through a KernelSU system overlay.
 
-## Build
-
-Run the module's source build script from the repository root:
+## Version layout
 
 ```text
-python -I bootanimation-fix/sources/build.py
+bootanimation-fix/
+├── source-v1.1/                 # sources used for release 1.1
+├── module/bootanim-fix-ksu-v1.1.zip
+├── source-v1.2/                 # Xiaomi bootanimation-back.zip target
+├── module/bootanim-fix-ksu-v1.2.zip
+├── source-v1.3/                 # adds HyperOS theme path fallback
+└── module/bootanim-fix-ksu-v1.3.zip
 ```
 
-The source script expects the original project layout when used for rebuilding. The ready-to-install archive is included in each module directory.
+Never overwrite an existing `source-vX.Y` directory or release archive. Copy the previous source directory for the next version, update `module/module.prop` (`version` and `versionCode`), build and store the new archive beside the previous one.
+
+To rebuild a source version:
+
+```text
+python -I bootanimation-fix/source-v1.3/build.py
+```
+
+The source build script creates the KernelSU overlay and validates both ZIP archives. The installable archive is in the module's `module/` directory.
